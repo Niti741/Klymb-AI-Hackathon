@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Download, FileSpreadsheet, FileText, Award, CheckCircle2, History, ShieldCheck } from 'lucide-react'
-import { api } from '@/services/api'
+import { api, API_BASE_URL } from '@/services/api'
 import { useAuth } from '@/context/AuthContext'
 import { AlertBanner, Badge, Button, Card, KpiCard, LoadingState } from '@/components/ui/common'
 import { formatINR, statusBadgeClasses } from '@/utils/format'
@@ -40,12 +40,12 @@ export const ReportsPage: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-wrap gap-2 no-print">
-          <a href="/api/reports/export/csv" download="festrescue-report.csv">
+          <a href={`${API_BASE_URL}/api/reports/export/csv`} download="festrescue-report.csv">
             <Button variant="outline" size="sm">
               <FileSpreadsheet className="h-3.5 w-3.5 text-[#16A34A]" /> Export CSV
             </Button>
           </a>
-          <a href="/api/reports/export/pdf" download="festrescue-report.pdf">
+          <a href={`${API_BASE_URL}/api/reports/export/pdf`} download="festrescue-report.pdf">
             <Button variant="primary" size="sm">
               <FileText className="h-3.5 w-3.5" /> Export PDF
             </Button>

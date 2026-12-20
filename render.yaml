@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: festrescue-ai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./festrescue.db
+      - key: CORS_ORIGINS
+        sync: false # Set to your Netlify URL, e.g. https://festrescue-ai.netlify.app
+      - key: NVIDIA_API_KEY
+        sync: false # Add your NVIDIA NIM API key in Render dashboard (never commit!)
+      - key: NVIDIA_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: NVIDIA_MODEL
+        value: nvidia/nemotron-3.5-lightning-30b-a3b

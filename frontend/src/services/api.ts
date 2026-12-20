@@ -44,6 +44,8 @@ export class ApiError extends Error {
   }
 }
 
+export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getStoredToken()
   const headers: Record<string, string> = {
@@ -54,7 +56,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers['Authorization'] = `Bearer ${token}`
   }
 
-  const res = await fetch(path, { ...options, headers })
+  const url = path.startsWith('http') ? path : `${API_BASE_URL}${path}`
+  const res = await fetch(url, { ...options, headers })
   if (!res.ok) {
     let detail = `Request failed (${res.status})`
     try {
